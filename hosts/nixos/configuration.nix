@@ -25,11 +25,14 @@
   # Networking
   networking = {
     hostName = "nixos";
-    networkmanager.enable = true; # GUI network management
-    networkmanager.plugins = with pkgs; [
-      networkmanager-openvpn
-      networkmanager-openconnect
-    ];
+    networkmanager = {
+      enable = true; # GUI network management
+      plugins = with pkgs; [
+        networkmanager-openvpn
+        networkmanager-openconnect
+      ];
+      dns = "none";
+    };
 
     # Disable IPv6 to prevent VPN leaks
     enableIPv6 = false;
@@ -40,6 +43,12 @@
       allowedTCPPorts = [ 25565 ]; # Minecraft server
       allowedUDPPorts = [ 25565 ]; # Minecraft server
     };
+    nameservers = [
+      "45.90.28.228#29a6c7.dns.nextdns.io"
+      "2a07:a8c0::#29a6c7.dns.nextdns.io"
+      "45.90.30.228#29a6c7.dns.nextdns.io"
+      "2a07:a8c1::#29a6c7.dns.nextdns.io"
+    ];
   };
 
   services = {
@@ -47,10 +56,16 @@
 
     # DNS resolution service for caching and security
     resolved = {
+      enable = false;
+    };
+    nextdns = {
       enable = true;
-      settings.Resolve = {
-        DNS = "45.90.28.0#29a6c7.dns.nextdns.io 45.90.30.0#29a6c7.dns.nextdns.io";
-      };
+      arguments = [
+        "-profile"
+        "29a6c7"
+        "-cache-size"
+        "10MB"
+      ];
     };
 
     # Enable network printer discovery
@@ -122,13 +137,20 @@
         };
       };
     };
-    orca.enable = true;
+
+    logind.settings.Login = {
+      HandlePowerKey = "suspend";
+      # optional hardening:
+      # powerKeyLongPress = "ignore";  # prevents a long-press from shutting down
+    };
   };
 
-  security.rtkit.enable = true; # Real-s scheduling for audio
+  security = {
+    rtkit.enable = true; # Real-s scheduling for audio
 
-  # Enable PAM authentication for screen locking
-  security.pam.services.hyprlock = { };
+    # Enable PAM authentication for screen locking
+    pam.services.hyprlock = { };
+  };
 
   # Timezone and Locale
   time.timeZone = "Africa/Nairobi";
@@ -191,32 +213,36 @@
 
   nixpkgs.config.allowUnfree = true; # Allow proprietary software
 
-  # Run user garbage collection alongside system cleanup
-  systemd.user.services.nix-gc-user = {
-    description = "Nix Garbage Collector (User)";
-    script = "${pkgs.nix}/bin/nix-collect-garbage --delete-older-than 3d";
-    serviceConfig = {
-      Type = "oneshot";
-      User = "dbuturu";
-    };
-  };
+  systemd = {
+    user = {
+      # Run user garbage collection alongside system cleanup
+      services.nix-gc-user = {
+        description = "Nix Garbage Collector (User)";
+        script = "${pkgs.nix}/bin/nix-collect-garbage --delete-older-than 3d";
+        serviceConfig = {
+          Type = "oneshot";
+          User = "dbuturu";
+        };
+      };
 
-  systemd.user.timers.nix-gc-user = {
-    description = "Nix Garbage Collection Timer (User)";
-    wantedBy = [ "timers.target" ];
-    timerConfig = {
-      OnCalendar = "daily";
-      RandomizedDelaySec = "1800"; # 30min random delay
-      Persistent = true;
+      timers.nix-gc-user = {
+        description = "Nix Garbage Collection Timer (User)";
+        wantedBy = [ "timers.target" ];
+        timerConfig = {
+          OnCalendar = "daily";
+          RandomizedDelaySec = "1800"; # 30min random delay
+          Persistent = true;
+        };
+      };
     };
-  };
 
-  # Ensure NFS state directories exist
-  systemd.tmpfiles.rules = [
-    "d /var/lib/nfs 0755 root root"
-    "d /var/lib/nfs/sm 0755 root root"
-    "d /var/lib/nfs/sm.bak 0755 root root"
-  ];
+    # Ensure NFS state directories exist
+    tmpfiles.rules = [
+      "d /var/lib/nfs 0755 root root"
+      "d /var/lib/nfs/sm 0755 root root"
+      "d /var/lib/nfs/sm.bak 0755 root root"
+    ];
+  };
 
   hardware = {
     # NVIDIA driver configuration
@@ -232,6 +258,7 @@
       powerManagement.enable = true;
       powerManagement.finegrained = false;
     };
+
     # Bluetooth configuration
     bluetooth.enable = true;
     bluetooth.powerOnBoot = true;

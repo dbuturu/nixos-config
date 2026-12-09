@@ -1,8 +1,14 @@
 # home/waybar.nix
-{pkgs-unstable, ...}: {
+{ pkgs-unstable, ... }:
+{
   programs.waybar = {
     enable = true;
     package = pkgs-unstable.waybar;
+    systemd = {
+      enable = true;
+      # Hooks the service to the graphical session target
+      targets = [ "graphical-session.target" ];
+    };
     settings = {
       mainBar = {
         layer = "top";
@@ -17,10 +23,9 @@
           "mpris"
           "custom/music-viz"
         ];
-        modules-center = ["river/window"];
+        modules-center = [ "river/window" ];
         modules-right = [
           "custom/services"
-          "custom/vpn"
           "pulseaudio"
           "network"
           "bluetooth"
@@ -76,7 +81,7 @@
               "󰕾"
             ];
           };
-          "on-click" = "wezterm -e pulsemixer";
+          "on-click" = "wezterm -e wiremix";
         };
 
         "network" = {
@@ -135,7 +140,8 @@
           "interval" = 5;
           "tooltip" = true;
           "tooltip-format" = "VPN Status - Click to toggle";
-          "on-click" = "wezterm -e bash -c 'if nmcli connection show --active | grep -q be-bru.prod.surfshark.comsurfshark_openvpn_udp; then vpn disconnect; else vpn connect; fi; read'";
+          "on-click" =
+            "wezterm -e bash -c 'if nmcli connection show --active | grep -q be-bru.prod.surfshark.comsurfshark_openvpn_udp; then vpn disconnect; else vpn connect; fi; read'";
         };
 
         "clock" = {
@@ -185,9 +191,11 @@
           "format-connected" = " {device_alias}";
           "format-connected-battery" = " {device_alias} {device_battery_percentage}%";
           "tooltip-format" = "{controller_alias}\t{controller_address}\n\n{num_connections} connected";
-          "tooltip-format-connected" = "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}";
+          "tooltip-format-connected" =
+            "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}";
           "tooltip-format-enumerate-connected" = "{device_alias}\t{device_address}";
-          "tooltip-format-enumerate-connected-battery" = "{device_alias}\t{device_address}\t{device_battery_percentage}%";
+          "tooltip-format-enumerate-connected-battery" =
+            "{device_alias}\t{device_address}\t{device_battery_percentage}%";
           "on-click" = "wezterm -e bluetui";
         };
 

@@ -28,40 +28,43 @@
     nixvim.url = "github:dbuturu/nixvim";
   };
 
-  outputs = {
-    self,
-    nixpkgs,
-    nixpkgs-unstable,
-    home-manager,
-    catppuccin,
-    ...
-  } @ inputs: let
-    theme = import ./hosts/nixos/theme/theme.nix;
-    system = "x86_64-linux";
+  outputs =
+    {
+      self,
+      nixpkgs,
+      nixpkgs-unstable,
+      home-manager,
+      catppuccin,
+      ...
+    }@inputs:
+    let
+      theme = import ./hosts/nixos/theme/theme.nix;
+      system = "x86_64-linux";
 
-    # Import unstable packages with unfree software enabled
-    pkgs-unstable = import nixpkgs-unstable {
-      inherit system;
-      config.allowUnfree = true; # Allow proprietary software like Steam, Discord, etc.
-    };
-  in {
-    nixosConfigurations = {
-      "nixos" = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        specialArgs = {
-          inherit
-            inputs
-            pkgs-unstable
-            theme
-            catppuccin
-            ;
-        }; # Pass variables to all modules
-        modules = [
-          ./hosts/nixos/configuration.nix # System-level configuration
-          home-manager.nixosModules.home-manager # User environment management
-          catppuccin.nixosModules.catppuccin # Catppuccin theming support
-        ];
+      # Import unstable packages with unfree software enabled
+      pkgs-unstable = import nixpkgs-unstable {
+        inherit system;
+        config.allowUnfree = true; # Allow proprietary software like Steam, Discord, etc.
+      };
+    in
+    {
+      nixosConfigurations = {
+        "nixos" = nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          specialArgs = {
+            inherit
+              inputs
+              pkgs-unstable
+              theme
+              catppuccin
+              ;
+          }; # Pass variables to all modules
+          modules = [
+            ./hosts/nixos/configuration.nix # System-level configuration
+            home-manager.nixosModules.home-manager # User environment management
+            catppuccin.nixosModules.catppuccin # Catppuccin theming support
+          ];
+        };
       };
     };
-  };
 }

@@ -9,7 +9,6 @@
     # Core System Utilities (Stable)
     (with pkgs; [
       libnotify # Desktop notifications
-      pulsemixer # PipeWire volume control
       wiremix # PipeWire mixer
       btop # System monitor
       lm_sensors # Hardware sensors
@@ -41,7 +40,9 @@
       # Fonts and Themes (Stable)
       (with pkgs; [
         nerd-fonts.jetbrains-mono # Programming font with icons
-        # papirus-icon-theme - provided by Catppuccin
+        liberation_ttf # Microsoft Fonts
+        corefonts # Microsoft's TrueType core fonts for the Web
+        #papirus-icon-theme # provided by Catppuccin
         libsForQt5.qtstyleplugin-kvantum # Qt theme engine for Catppuccin
         qt6Packages.qtstyleplugin-kvantum # Qt6 theme engine
       ])
@@ -82,7 +83,6 @@
       # Productivity Applications (Unstable)
       (with pkgs-unstable; [
         obsidian # Note-taking and knowledge management
-        notesnook # Note-taking
         newsboat # RSS feed reader
         mutt-wizard # Setup mutt
         libreoffice # Office suite
@@ -91,6 +91,10 @@
         libqalculate # Qalculate! library and CLI
         mission-planner # ArduPilot ground station
         qgis # Free and Open Source Geographic Information System
+        kdePackages.kdenlive # Free and open source video editor
+        winbox4 # Graphical configuration utility for RouterOS-based devices
+        openpomodoro-cli # Command-line Pomodoro tracker which uses the Open Pomodoro Format
+        jetbrains.idea # Java, Kotlin, Groovy and Scala IDE from JetBrains (built from source)
       ])
     ++ [
       nixvim.packages.x86_64-linux.default
@@ -99,10 +103,6 @@
       # Communication (Unstable)
       (with pkgs-unstable; [
         discord # Voice and text chat
-        neomutt # Email
-        isync
-        msmtp
-        abook # Phonebook
       ])
     ++
       # Audio Production Tools (Mixed)
@@ -114,6 +114,6 @@
     ++ (with pkgs-unstable; [
       ffmpeg-full # Comprehensive media conversion
       mpv # Media player with codec support
-      qpwgraph
+      qpwgraph # Qt graph manager for PipeWire, similar to QjackCtl
     ]);
 }

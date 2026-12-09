@@ -2,7 +2,8 @@
 #
 # River window manager — configured to mirror LukeSmith's DWM layout.
 # Layout engine: wideriver (left/right/top/monocle/wide, from nixpkgs)
-{pkgs, ...}: let
+{ pkgs, ... }:
+let
   wideriverPackage = pkgs.wideriver;
 
   # Nix completely handles the pure store-path shebang generation here!
@@ -59,7 +60,7 @@
     # riverctl map normal $MOD+Shift q       exit &
 
     # Core Workspace Applications
-    riverctl map normal $MOD       w       spawn "firefox" &
+    riverctl map normal $MOD       w       spawn "floorp" &
     riverctl map normal $MOD       n       spawn "obsidian" &
     riverctl map normal $MOD       Escape  spawn "${pkgs.hyprlock}/bin/hyprlock" &
     riverctl map normal $MOD       BackSpace spawn "${pkgs.wlogout}/bin/wlogout" &
@@ -76,7 +77,7 @@
     # ----------------------------------------------------------------
     # 3. Functional hotkeys & Overlays
     # ----------------------------------------------------------------
-    riverctl map normal $MOD       F4      spawn "$TERM -e pulsemixer" &
+    riverctl map normal $MOD       F4      spawn "$TERM -e wiremix" &
     riverctl map normal $MOD       F8      spawn "$TERM -e mutt-wizard" &
     riverctl map normal $MOD       @       spawn "${pkgs.wofi-emoji}/bin/wofi-emoji" &
 
@@ -238,7 +239,8 @@
       --border-color-focused-monocle "0x005577" \
       --log-threshold                WARNING &
   '';
-in {
+in
+{
   home.packages = with pkgs; [
     river-classic
     riverInit

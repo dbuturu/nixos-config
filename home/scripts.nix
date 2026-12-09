@@ -1,5 +1,6 @@
-# home/scripts.nix
-{pkgs, ...}: let
+# home/sts.nix
+{ pkgs, ... }:
+let
   # writeShellScriptBin creates a derivation with an executable in bin/
   screenshotScript = pkgs.writeShellScriptBin "screenshot" ''
     #!/usr/bin/env bash
@@ -242,7 +243,7 @@
     LOCATION="''${WEATHER_LOCATION:-London,UK}"
 
     # Weather API endpoint (using wttr.in - no API key needed)
-    WEATHER_URL="https://wttr.in/$LOCATION?format=%c+%t"
+    WEATHER_URL="https://wttr.in/$LOCATION?m&format=3"
 
     # Fetch weather data with timeout
     if ! weather_data=$(curl -s --connect-timeout 5 --max-time 10 "$WEATHER_URL" 2>/dev/null); then
@@ -407,10 +408,10 @@
       MINUTE=$(date +"%-M")
       CURRENT_MINS=$(( HOUR * 60 + MINUTE ))
 
-      MIN_07AM=$(( 7 * 60 ))
+      MIN_07AM=$(( 6 * 60 + 30 ))
       MIN_11AM=$(( 11 * 60 ))
       MIN_04PM=$(( 16 * 60 ))
-      MIN_06PM=$(( 18 * 60 ))
+      MIN_06PM=$(( 18 * 60 + 30))
 
       if [ "$CURRENT_MINS" -ge "$MIN_07AM" ] && [ "$CURRENT_MINS" -lt "$MIN_11AM" ]; then
           TOTAL_WINDOW=$(( MIN_11AM - MIN_07AM ))
@@ -433,7 +434,8 @@
       awww img "$OUTPUT_WALL" --transition-type fade --transition-step 10 --transition-fps 30
     '';
   };
-in {
+in
+{
   # Add the script package to your user's profile
   home.packages = [
     screenshotScript
@@ -444,7 +446,7 @@ in {
     musicVisualizerScript
     weatherScript
     waybarVpnScript
-    vpnScript
+    #vpnScript
     devInitScript
     blend-wallpaper
   ];

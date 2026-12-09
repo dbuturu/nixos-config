@@ -1,5 +1,4 @@
-{...}:
-
+{ ... }:
 {
   programs.git = {
     enable = true;
@@ -10,8 +9,8 @@
       };
 
       # Set Neovim as the editor specifically for Git
-      
       core.editor = "nvim";
+      core.pager = "delta";
       init.defaultBranch = "main";
       pull.rebase = true;
       push.autoSetupRemote = true;

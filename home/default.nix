@@ -1,9 +1,7 @@
 # default.nix
 { catppuccin, ... }:
-
 {
   imports = [
-
     # Desktop Environment & Compositor Core
     ./wm.nix
     ./waybar.nix
@@ -17,12 +15,13 @@
     ./git.nix
     ./direnv.nix
     ./cli-tools.nix
-    ./scripts.nix 
+    ./scripts.nix
 
     # Applications & Environments
     ./packages.nix
     ./browsers.nix
     # ./neovim.nix
+    ./zed.nix
     ./wezterm.nix
 
     # System Integration & Background Workers

@@ -1,6 +1,5 @@
-# sddm.nix - Greetd Display Manager Configuration (Replaces SDDM)
-{ config, pkgs, ... }:
-
+# greeter.nix - Greetd Display Manager Configuration (Replaces SDDM)
+{ pkgs, ... }:
 let
   # River session wrapper
   river-session = pkgs.writeShellScriptBin "river-session" ''
@@ -9,7 +8,7 @@ let
     export XDG_CURRENT_DESKTOP=river
     export XKB_DEFAULT_LAYOUT=jp
     export XKB_DEFAULT_MODEL=jp106
-    
+
     # Start river
     exec systemd-cat -t river ${pkgs.river-classic}/bin/river
   '';
@@ -29,5 +28,4 @@ in
       };
     };
   };
-
 }
