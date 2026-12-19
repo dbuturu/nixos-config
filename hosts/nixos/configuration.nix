@@ -143,6 +143,12 @@
       # optional hardening:
       # powerKeyLongPress = "ignore";  # prevents a long-press from shutting down
     };
+
+    ollama = {
+      enable = true;
+      package = pkgs.ollama-vulkan; # or ollama-cpu / ollama-rocm / ollama-cuda
+      #loadModels = [ "llama3.2:3b" ];
+    };
   };
 
   security = {
@@ -173,7 +179,12 @@
     backupFileExtension = "backup"; # Backup existing files instead of failing
     extraSpecialArgs = {
       inherit pkgs-unstable theme;
-      nixvim = inputs.nixvim;
+      inherit (inputs)
+        nixvim
+        dwsim
+        terax-ai
+        clinecli
+        ;
     }; # Pass variables to home config
     users.dbuturu =
       { ... }:

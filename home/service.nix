@@ -4,14 +4,15 @@
   theme,
   config,
   ...
-}: {
+}:
+{
   # -- User-level System Services --
 
   # MPRIS proxy forwards D-Bus media control signals to Waybar
   services.mpris-proxy.enable = true;
 
   # playerctl provides CLI media controls (play, pause, next, etc.)
-  home.packages = [pkgs.playerctl];
+  home.packages = [ pkgs.playerctl ];
 
   # Mako is a Wayland notification daemon - replaces dunst on X11
   services.mako = {
@@ -28,11 +29,24 @@
     };
   };
 
+  systemd.user.services.awww-daemon = {
+    Unit = {
+      Description = "awww Wayland wallpaper daemon";
+      PartOf = [ "graphical-session.target" ];
+      After = [ "graphical-session.target" ];
+    };
+    Service = {
+      ExecStart = "${pkgs.awww}/bin/awww-daemon";
+      Restart = "on-failure";
+    };
+    Install.WantedBy = [ "graphical-session.target" ];
+  };
+
   # Systemd user services and timers
   systemd.user.services.dynamic-wallpaper = {
     Unit = {
       Description = "Calculate and update dynamic blended wallpaper via swww";
-      After = ["awww-daemon.service"];
+      After = [ "awww-daemon.service" ];
     };
     Service = {
       Type = "oneshot";
@@ -50,7 +64,7 @@
       Persistent = true;
     };
     Install = {
-      WantedBy = ["timers.target"];
+      WantedBy = [ "timers.target" ];
     };
   };
 
@@ -62,5 +76,37 @@
       day = 6500;
       night = 3500;
     };
+  };
+
+  # Watch clipboard changes (Wayland)
+  systemd.user.services.cliphist-watch = {
+    Unit = {
+      Description = "Watch Wayland clipboard for cliphist";
+      PartOf = [ "graphical-session.target" ];
+      After = [ "graphical-session.target" ];
+    };
+    Service = {
+      ExecStart = "${pkgs.wl-clipboard}/bin/wl-paste --watch ${pkgs.cliphist}/bin/cliphist store";
+      Restart = "on-failure";
+    };
+    Install.WantedBy = [ "graphical-session.target" ];
+  };
+
+  # Trim entries older than 30 days
+  systemd.user.services.cliphist-prune = {
+    Unit.Description = "Prune old cliphist entries";
+    Service = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.cliphist}/bin/cliphist wipe -older-than 720h";
+    };
+  };
+
+  systemd.user.timers.cliphist-prune = {
+    Unit.Description = "Daily cliphist prune";
+    Timer = {
+      OnCalendar = "daily";
+      Persistent = true;
+    };
+    Install.WantedBy = [ "timers.target" ];
   };
 }

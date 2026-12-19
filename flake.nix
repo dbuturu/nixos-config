@@ -4,10 +4,10 @@
   # Binary cache configuration for CUDA packages
   nixConfig = {
     extra-substituters = [
-      "https://cuda-maintainers.cachix.org"
+      "https://cache.nixos-cuda.org"
     ];
     extra-trusted-public-keys = [
-      "cuda-maintainers.cachix.org-1:0dq3bujKpuEPMCX6U4WylrUDZ9JyUG0VpVZa7CNfq5E="
+      "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
     ];
   };
 
@@ -25,7 +25,12 @@
     # Catppuccin theming for comprehensive application support
     catppuccin.url = "github:catppuccin/nix";
 
+    clinecli.url = "github:celesrenata/clinecli-flakes";
+    dwsim.url = "github:dbuturu/dwsim-nixos-flake";
     nixvim.url = "github:dbuturu/nixvim";
+    ollama-flake.url = "github:dbuturu/ollama-nixos-flake";
+    terax-ai.url = "github:dbuturu/terax-ai";
+    zen.url = "github:dbuturu/zen-browser-nixos-flake";
   };
 
   outputs =

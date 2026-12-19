@@ -214,11 +214,11 @@ let
     # ----------------------------------------------------------------
     wait
 
-    waybar &
-    awww-daemon &
-    blend-wallpaper &
-    wl-paste --type text --watch cliphist store &
-    wl-paste --type image --watch cliphist store &
+    # waybar &
+    # awww-daemon &
+    # blend-wallpaper &
+    # wl-paste --type text --watch cliphist store &
+    # wl-paste --type image --watch cliphist store &
     gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark' &
     gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' &
     # wideriver layout provider startup execution parameters

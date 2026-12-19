@@ -1,5 +1,5 @@
 # default.nix
-{ catppuccin, ... }:
+{ ... }:
 {
   imports = [
     # Desktop Environment & Compositor Core
@@ -19,7 +19,7 @@
 
     # Applications & Environments
     ./packages.nix
-    ./browsers.nix
+    # ./browsers.nix
     # ./neovim.nix
     ./zed.nix
     ./wezterm.nix

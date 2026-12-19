@@ -2,6 +2,9 @@
   pkgs,
   pkgs-unstable,
   nixvim,
+  dwsim,
+  terax-ai,
+  clinecli,
   ...
 }:
 {
@@ -49,7 +52,7 @@
     ++
       # Essential Development Tools (Unstable - Latest Features)
       (with pkgs-unstable; [
-        claude-code # AI coding assistant
+        opencode # AI coding assistant
         python3 # Python interpreter
         uv # Python tool runner (pipx alternative)
         nodejs # JavaScript runtime
@@ -97,7 +100,10 @@
         jetbrains.idea # Java, Kotlin, Groovy and Scala IDE from JetBrains (built from source)
       ])
     ++ [
-      nixvim.packages.x86_64-linux.default
+      nixvim.packages.${pkgs.system}.default
+      dwsim.packages.${pkgs.system}.default
+      terax-ai.packages.${pkgs.system}.default
+      clinecli.packages.${pkgs.system}.default
     ]
     ++
       # Communication (Unstable)

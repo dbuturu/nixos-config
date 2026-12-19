@@ -4,6 +4,6 @@
   catppuccin.floorp.enable = true;
 
   home.packages = [
-    pkgs-unstable.floorp-bin
+    #pkgs-unstable.floorp-bin
   ];
 }

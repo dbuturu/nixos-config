@@ -17,11 +17,11 @@
       };
 
       hour_format = "hour24";
-      vim_mode = false;
+      vim_mode = true;
       base_keymap = "VSCode";
 
       ui_font_size = 16;
-      buffer_font_size = 16;
+      buffer_font_size = 12;
 
       show_whitespaces = "selection";
 
