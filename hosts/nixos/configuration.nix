@@ -180,10 +180,13 @@
     extraSpecialArgs = {
       inherit pkgs-unstable theme;
       inherit (inputs)
-        nixvim
-        dwsim
-        terax-ai
+        antigravity
         clinecli
+        dwsim
+        floorp
+        nixvim
+        terax-ai
+        zen
         ;
     }; # Pass variables to home config
     users.dbuturu =

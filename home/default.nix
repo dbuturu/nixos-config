@@ -19,7 +19,7 @@
 
     # Applications & Environments
     ./packages.nix
-    # ./browsers.nix
+    ./browsers.nix
     # ./neovim.nix
     ./zed.nix
     ./wezterm.nix

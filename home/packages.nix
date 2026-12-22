@@ -1,10 +1,11 @@
 {
   pkgs,
   pkgs-unstable,
-  nixvim,
-  dwsim,
-  terax-ai,
+  antigravity,
   clinecli,
+  dwsim,
+  nixvim,
+  terax-ai,
   ...
 }:
 {
@@ -17,6 +18,7 @@
       lm_sensors # Hardware sensors
       nvtopPackages.nvidia # GPU monitoring for btop
       bluetui # Bluetooth control
+      playerctl
     ])
     ++
       # File Manager (Stable)
@@ -100,10 +102,11 @@
         jetbrains.idea # Java, Kotlin, Groovy and Scala IDE from JetBrains (built from source)
       ])
     ++ [
-      nixvim.packages.${pkgs.system}.default
-      dwsim.packages.${pkgs.system}.default
-      terax-ai.packages.${pkgs.system}.default
-      clinecli.packages.${pkgs.system}.default
+      antigravity.packages.${pkgs.stdenv.hostPlatform.system}.default
+      clinecli.packages.${pkgs.stdenv.hostPlatform.system}.default
+      dwsim.packages.${pkgs.stdenv.hostPlatform.system}.default
+      nixvim.packages.${pkgs.stdenv.hostPlatform.system}.default
+      terax-ai.packages.${pkgs.stdenv.hostPlatform.system}.default
     ]
     ++
       # Communication (Unstable)

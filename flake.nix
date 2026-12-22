@@ -22,11 +22,11 @@
       inputs.nixpkgs.follows = "nixpkgs"; # Use same nixpkgs version for consistency
     };
 
-    # Catppuccin theming for comprehensive application support
+    antigravity.url = "github:Hy4ri/antigravity-flake";
     catppuccin.url = "github:catppuccin/nix";
-
     clinecli.url = "github:celesrenata/clinecli-flakes";
     dwsim.url = "github:dbuturu/dwsim-nixos-flake";
+    floorp.url = "github:Floorp-Projects/Floorp-Nix";
     nixvim.url = "github:dbuturu/nixvim";
     ollama-flake.url = "github:dbuturu/ollama-nixos-flake";
     terax-ai.url = "github:dbuturu/terax-ai";

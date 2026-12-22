@@ -1,9 +1,15 @@
-{ pkgs-unstable, ... }:
+{
+  pkgs,
+  floorp,
+  zen,
+  ...
+}:
 {
   # Enable Catppuccin theming for Firefox
   catppuccin.floorp.enable = true;
 
   home.packages = [
-    #pkgs-unstable.floorp-bin
+    floorp.packages.${pkgs.stdenv.hostPlatform.system}.default
+    zen.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 }

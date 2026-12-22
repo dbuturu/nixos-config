@@ -25,7 +25,7 @@ let
     # Without these they fall back to XWayland and mishandle text-input,
     # producing the "inactive text input tried to commit" River warning.
     export MOZ_ENABLE_WAYLAND=1
-    export NIXOS_OZONE_WAYLAND=1
+    export NIXOS_OZONE_WL=1
 
     dbus-update-activation-environment --systemd \
       DISPLAY             \
@@ -33,7 +33,9 @@ let
       XDG_CURRENT_DESKTOP \
       XDG_SESSION_TYPE    \
       MOZ_ENABLE_WAYLAND  \
-      NIXOS_OZONE_WAYLAND
+      NIXOS_OZONE_WL
+
+    systemctl --user start nixos-fake-graphical-session.target
 
     # ----------------------------------------------------------------
     # 1. Tags 1–9 + Special Layout Rules
