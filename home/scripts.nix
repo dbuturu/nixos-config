@@ -418,7 +418,7 @@ let
           ELAPSED=$(( CURRENT_MINS - MIN_07AM ))
           PERCENT=$(( ELAPSED * 100 / TOTAL_WINDOW ))
           INVERSE=$(( 100 - PERCENT ))
-          magick "$SUNRISE" "$MIDDAY" -blend "''${INVERSE}x''${PERCENT}" "$OUTPUT_WALL"
+          magick composite -blend "''${INVERSE}x''${PERCENT}" "$SUNRISE" "$MIDDAY" "$OUTPUT_WALL"
       elif [ "$CURRENT_MINS" -ge "$MIN_11AM" ] && [ "$CURRENT_MINS" -lt "$MIN_04PM" ]; then
           cp "$MIDDAY" "$OUTPUT_WALL"
       elif [ "$CURRENT_MINS" -ge "$MIN_04PM" ] && [ "$CURRENT_MINS" -lt "$MIN_06PM" ]; then
@@ -426,7 +426,7 @@ let
           ELAPSED=$(( CURRENT_MINS - MIN_04PM ))
           PERCENT=$(( ELAPSED * 100 / TOTAL_WINDOW ))
           INVERSE=$(( 100 - PERCENT ))
-          magick "$MIDDAY" "$SUNSET" -blend "''${INVERSE}x''${PERCENT}" "$OUTPUT_WALL"
+          magick composite -blend "''${INVERSE}x''${PERCENT}" "$MIDDAY" "$SUNSET" "$OUTPUT_WALL"
       else
           cp "$NIGHT" "$OUTPUT_WALL"
       fi
